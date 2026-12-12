@@ -4,11 +4,13 @@ A small personal page for saving pixiv tags as clickable buttons, sorting them i
 
 It's plain HTML, CSS and JavaScript. No build step, no server, no dependencies.
 
+**Try it:** https://midori-builds.github.io/pixiv-tags/
+
 ## Running it
 
-Download or clone the repo and open `index.html` in your browser. That's it.
+Use the [hosted page](https://midori-builds.github.io/pixiv-tags/), or download / clone the repo and open `index.html` in your browser.
 
-It also works on GitHub Pages, but your saved tags are stored per site (see [Your data](#your-data)), so a hosted copy and a local copy won't share tags.
+Your saved tags are stored per site (see [Your data](#your-data)), so the hosted page and a local copy won't share tags. Use Export / Import to move them between the two.
 
 ## Features
 
@@ -61,7 +63,6 @@ The bottom bar outlines grouped tags and shows the exact query that will be sent
 
 - **Mixed searches use full-text search, not tag matching.** pixiv's `/tags/` links handle brackets unreliably, so mixed searches go through `/search?q=` instead. Full-text search matches tags that *contain* your text, not only exact matches, so `猫耳` can also bring up works tagged `猫耳メイド`. I couldn't find a way to force exact matching there.
 - **Only one level of brackets.** There's no nesting like `(A OR (B C)) D`. Group OR / Group AND covers "any of these plus all of those" and "this combo or that combo", which handles most searches.
-- **Tags that contain brackets themselves** (e.g. `ミク(V3)`) are sent as-is. Brackets are only added around groups of two or more tags, but how pixiv reads a bracketed tag inside a group isn't guaranteed.
 - **Collection** has no known equivalent in full-text search, so mixed searches with Type set to Collection fall back to all artworks.
 - **No AI filter.** pixiv's own account setting for AI-generated works overrides whatever the URL says, so there's no toggle for it here.
 - **R-18 results** need you to be logged in to pixiv with R-18 content enabled.

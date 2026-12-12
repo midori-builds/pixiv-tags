@@ -154,6 +154,9 @@ body.settings-open #settingsBackdrop { opacity: 1; pointer-events: auto; }
   font-family: ui-monospace, Consolas, monospace; font-size: 11px;
 }
 #settings .keys dd { margin: 0; color: var(--muted); }
+#settings .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+#settings .links a { color: var(--accent2); text-decoration: none; }
+#settings .links a:hover { text-decoration: underline; }
 
 /* bottom search bar */
 #bar {
