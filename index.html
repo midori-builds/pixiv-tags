@@ -10,113 +10,121 @@
 <div class="topbars">
 <header>
   <h1><span>pixiv</span> tags</h1>
-  <input type="text" id="filter" placeholder="Filter tags">
-  <button id="multiBtn" aria-pressed="false" title="Multi-select (M): click tags to select them, then search them together">Multi-select</button>
+  <input type="text" id="filter" placeholder="Filter tags" data-i18n-placeholder="filter.placeholder">
+  <button id="multiBtn" aria-pressed="false" data-i18n="multi" data-i18n-title="multi.title">Multi-select</button>
   <div class="spacer"></div>
-  <button class="primary" id="addGroupBtn" title="New group (G)">+ Group</button>
-  <button id="editBtn" title="Edit (E): rename, delete, reorder">Edit</button>
-  <button id="settingsBtn" class="iconbtn" title="Settings (S)">⚙</button>
+  <button class="primary" id="addGroupBtn" data-i18n="addGroup" data-i18n-title="addGroup.title">+ Group</button>
+  <button id="editBtn" data-i18n-title="edit.title">Edit</button>
+  <button id="settingsBtn" class="iconbtn" data-i18n-title="settings.title">⚙</button>
 </header>
 <div id="subbar">
-  <label title="Type (T)">Type
+  <label data-i18n-title="type.title"><span data-i18n="type">Type</span>
     <select id="optType">
-      <option value="all">All Types</option>
-      <option value="illust_anim">Illustration + Animation</option>
-      <option value="illust">Illustration</option>
-      <option value="anim">Animation</option>
-      <option value="comic">Comic</option>
-      <option value="novels">Novels</option>
-      <option value="collection">Collection</option>
+      <option value="all" data-i18n="type.all">All Types</option>
+      <option value="illust_anim" data-i18n="type.illust_anim">Illustration + Animation</option>
+      <option value="illust" data-i18n="type.illust">Illustration</option>
+      <option value="anim" data-i18n="type.anim">Animation</option>
+      <option value="comic" data-i18n="type.comic">Comic</option>
+      <option value="novels" data-i18n="type.novels">Novels</option>
+      <option value="collection" data-i18n="type.collection">Collection</option>
     </select>
   </label>
-  <label title="Rating (R)">Rating
+  <label data-i18n-title="rating.title"><span data-i18n="rating">Rating</span>
     <select id="optRating">
-      <option value="all">Everything</option>
-      <option value="safe">All Ages</option>
-      <option value="r18">R-18</option>
+      <option value="all" data-i18n="rating.all">Everything</option>
+      <option value="safe" data-i18n="rating.safe">All Ages</option>
+      <option value="r18" data-i18n="rating.r18">R-18</option>
     </select>
   </label>
-  <span id="urlPreview" title="Example of the URL these settings produce"></span>
+  <span id="urlPreview" data-i18n-title="urlPreview.title"></span>
   <span class="foldbtns">
-    <button id="collapseAllBtn" title="Collapse all groups (C)">Collapse all</button>
-    <button id="expandAllBtn" title="Expand all groups (X)">Expand all</button>
+    <button id="collapseAllBtn" data-i18n="collapseAll" data-i18n-title="collapseAll.title">Collapse all</button>
+    <button id="expandAllBtn" data-i18n="expandAll" data-i18n-title="expandAll.title">Expand all</button>
   </span>
 </div>
 </div>
 
 <main>
   <div id="groups"></div>
-  <div class="hint">Tip: click + in a group to add tags. You can add several at once separated by commas, or paste a full pixiv tag URL.</div>
+  <div class="hint" data-i18n="hint">Tip: click + in a group to add tags. You can add several at once separated by commas, or paste a full pixiv tag URL.</div>
 </main>
 
 <div id="bar">
   <div id="selList"></div>
   <div id="barCtl">
-    <div class="seg" id="modeSeg" title="Set every operator at once: include all (+) or include any (OR)">
-      <button data-mode="all">All</button>
-      <button data-mode="any">Any</button>
+    <div class="seg" id="modeSeg" data-i18n-title="mode.title">
+      <button data-mode="all" data-i18n="mode.all">All</button>
+      <button data-mode="any" data-i18n="mode.any">Any</button>
     </div>
-    <span id="groupWrap" title="When you mix + and OR: which one gets put in brackets">
-      <span class="lbl">Group</span>
+    <span id="groupWrap" data-i18n-title="groupBy.title">
+      <span class="lbl" data-i18n="groupBy">Group</span>
       <div class="seg" id="groupSeg">
         <button data-group="or">OR</button>
         <button data-group="and">AND</button>
       </div>
     </span>
     <div id="queryPreview"></div>
-    <button class="quiet" id="clearBtn">Clear</button>
-    <button class="quiet" id="saveSearchBtn">Save</button>
-    <button class="primary" id="searchBtn">Search</button>
+    <button class="quiet" id="clearBtn" data-i18n="clear">Clear</button>
+    <button class="quiet" id="saveSearchBtn" data-i18n="save">Save</button>
+    <button class="primary" id="searchBtn" data-i18n="search">Search</button>
   </div>
 </div>
 
 <div id="settingsBackdrop"></div>
 <aside id="settings" aria-hidden="true">
   <div class="shead">
-    <h2>Settings</h2>
-    <button class="iconbtn" id="settingsClose" title="Close (Esc)">✕</button>
+    <h2 data-i18n="settings">Settings</h2>
+    <button class="iconbtn" id="settingsClose" data-i18n-title="close.title">✕</button>
   </div>
   <section>
-    <h3>Open pixiv links in</h3>
-    <div class="seg" id="tabSeg">
-      <button data-newtab="0">Same tab</button>
-      <button data-newtab="1">New tab</button>
+    <h3 data-i18n="language">Language / 言語</h3>
+    <div class="seg" id="langSeg">
+      <button data-lang="en">English</button>
+      <button data-lang="ja">日本語</button>
     </div>
   </section>
   <section>
-    <h3>Keyboard shortcuts</h3>
+    <h3 data-i18n="openIn">Open pixiv links in</h3>
+    <div class="seg" id="tabSeg">
+      <button data-newtab="0" data-i18n="sameTab">Same tab</button>
+      <button data-newtab="1" data-i18n="newTab">New tab</button>
+    </div>
+  </section>
+  <section>
+    <h3 data-i18n="shortcuts">Keyboard shortcuts</h3>
     <dl class="keys">
-      <dt>M</dt><dd>Multi-select on / off</dd>
-      <dt>G</dt><dd>New group</dd>
-      <dt>E</dt><dd>Edit mode on / off</dd>
-      <dt>S</dt><dd>Settings</dd>
-      <dt>T</dt><dd>Type menu (arrows + Enter)</dd>
-      <dt>R</dt><dd>Rating menu (arrows + Enter)</dd>
-      <dt>C</dt><dd>Collapse all groups</dd>
-      <dt>X</dt><dd>Expand all groups</dd>
-      <dt>/</dt><dd>Filter tags</dd>
-      <dt>Enter</dt><dd>Search selected tags</dd>
-      <dt>Esc</dt><dd>Close / cancel</dd>
+      <dt>M</dt><dd data-i18n="key.m">Multi-select on / off</dd>
+      <dt>G</dt><dd data-i18n="key.g">New group</dd>
+      <dt>E</dt><dd data-i18n="key.e">Edit mode on / off</dd>
+      <dt>S</dt><dd data-i18n="key.s">Settings</dd>
+      <dt>T</dt><dd data-i18n="key.t">Type menu (arrows + Enter)</dd>
+      <dt>R</dt><dd data-i18n="key.r">Rating menu (arrows + Enter)</dd>
+      <dt>C</dt><dd data-i18n="key.c">Collapse all groups</dd>
+      <dt>X</dt><dd data-i18n="key.x">Expand all groups</dd>
+      <dt>/</dt><dd data-i18n="key.slash">Filter tags</dd>
+      <dt>Enter</dt><dd data-i18n="key.enter">Search selected tags</dd>
+      <dt>Esc</dt><dd data-i18n="key.esc">Close / cancel</dd>
     </dl>
   </section>
   <section>
-    <h3>Backup</h3>
-    <p class="note">Your tags are saved in this browser only. Export a backup now and then, or to move them to another browser.</p>
+    <h3 data-i18n="backup">Backup</h3>
+    <p class="note" data-i18n="backup.note">Your tags are saved in this browser only. Export a backup now and then, or to move them to another browser.</p>
     <div class="row">
-      <button id="exportBtn" title="Download a backup">Export</button>
-      <button id="importBtn" title="Restore from a backup">Import</button>
+      <button id="exportBtn" data-i18n="export" data-i18n-title="export.title">Export</button>
+      <button id="importBtn" data-i18n="import" data-i18n-title="import.title">Import</button>
     </div>
     <input type="file" id="importFile" accept=".json,application/json" class="hidden">
   </section>
   <section>
-    <h3>About</h3>
+    <h3 data-i18n="about">About</h3>
     <ul class="links">
-      <li><a href="https://midori-builds.github.io/pixiv-tags/" target="_blank" rel="noopener">Project page</a></li>
-      <li><a href="https://github.com/midori-builds/pixiv-tags" target="_blank" rel="noopener">Source on GitHub</a></li>
+      <li><a href="https://midori-builds.github.io/pixiv-tags/" target="_blank" rel="noopener" data-i18n="about.page">Project page</a></li>
+      <li><a href="https://github.com/midori-builds/pixiv-tags" target="_blank" rel="noopener" data-i18n="about.source">Source on GitHub</a></li>
     </ul>
   </section>
 </aside>
 
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ Your saved tags are stored per site (see [Your data](#your-data)), so the hosted
 - **Search options:** Type (All, Illustration + Animation, Illustration, Animation, Comic, Novels, Collection) and Rating (Everything, All Ages, R-18). These apply to every link and are remembered.
 - **Multi-select:** select several tags and combine them with `+` (and) / `OR`, mixing both if you want. Drag selected tags to reorder them.
 - **Saved searches:** save any multi-tag search as its own button.
-- **Settings:** open links in the same tab or a new tab, export / import backups, and a list of keyboard shortcuts.
+- **Settings:** language (English / 日本語), open links in the same tab or a new tab, export / import backups, and a list of keyboard shortcuts.
 
 ## Keyboard shortcuts
 
@@ -79,5 +79,6 @@ That storage belongs to one browser and one location. A different browser, a dif
 ```
 index.html   page structure
 style.css    styles
+i18n.js      UI text in English and Japanese
 app.js       everything else
 ```

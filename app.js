@@ -27,12 +27,12 @@ function normalize(s) {
     delete x.tags; delete x.mode;
   });
   s.prefs = Object.assign({ multi: false, mode: "all", savedCollapsed: false,
-                            type: "all", rating: "all", newTab: false, group: "or" }, s.prefs || {});
+                            type: "all", rating: "all", newTab: false, group: "or", lang: "en" }, s.prefs || {});
   return s;
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch (e) { alert("Couldn't save: " + e.message); }
+  catch (e) { alert(t("error.save", { msg: e.message })); }
 }
 function uid() { return Math.random().toString(36).slice(2, 10); }
 
@@ -134,7 +134,7 @@ function makeChip(label, href) {
   a.title = href;
   a.appendChild(document.createTextNode(label));
   const x = document.createElement("span");
-  x.className = "x"; x.textContent = "✕"; x.title = "Remove";
+  x.className = "x"; x.textContent = "✕"; x.title = t("tag.remove");
   a.appendChild(x);
   return a;
 }
@@ -147,7 +147,7 @@ function renderSaved(q) {
 
   const el = document.createElement("section");
   el.className = "group saved" + (state.prefs.savedCollapsed && !q ? " collapsed" : "");
-  el.innerHTML = `<div class="ghead"><span class="caret">▾</span><span class="name">Saved searches</span>
+  el.innerHTML = `<div class="ghead"><span class="caret">▾</span><span class="name">${t("savedSearches")}</span>
     <span class="count">${state.searches.length}</span></div>
     <div class="gbody"><div class="tags"></div></div>`;
   el.querySelector(".ghead").onclick = () => {
@@ -161,7 +161,7 @@ function renderSaved(q) {
     a.title = queryText(s.items, s.group);
     const badge = document.createElement("span");
     badge.className = "mode";
-    badge.textContent = { all: "ALL", any: "ANY", mixed: "MIX" }[modeOf(s.items)];
+    badge.textContent = t("badge." + modeOf(s.items));
     a.insertBefore(badge, a.querySelector(".x"));
 
     a.addEventListener("click", e => {
@@ -170,7 +170,7 @@ function renderSaved(q) {
       if (e.target.classList.contains("x")) {
         state.searches = state.searches.filter(x => x !== s);
       } else {
-        const n = prompt("Rename saved search:", s.name);
+        const n = prompt(t("prompt.renameSearch"), s.name);
         if (n && n.trim()) s.name = n.trim();
       }
       save(); render();
@@ -186,10 +186,11 @@ function render() {
   document.body.classList.toggle("multi", multi && !editing);
   const eb = document.getElementById("editBtn");
   eb.classList.toggle("on", editing);
-  eb.textContent = editing ? "Done" : "Edit";
+  eb.textContent = editing ? t("edit.done") : t("edit");
   const mb = document.getElementById("multiBtn");
   mb.classList.toggle("selon", multi);
   mb.setAttribute("aria-pressed", String(multi));
+  document.querySelectorAll("#langSeg button").forEach(b => b.classList.toggle("active", b.dataset.lang === LANG));
   document.querySelectorAll("#tabSeg button").forEach(b =>
     b.classList.toggle("active", (b.dataset.newtab === "1") === !!state.prefs.newTab));
   const q = document.getElementById("filter").value.trim().toLowerCase();
@@ -214,10 +215,10 @@ function render() {
     head.innerHTML = `<span class="caret">▾</span><span class="name"></span>
       <span class="count">${g.tags.length}</span>
       <span class="gactions">
-        <button data-a="up" title="Move up">↑</button>
-        <button data-a="down" title="Move down">↓</button>
-        <button data-a="rename">Rename</button>
-        <button data-a="delete">Delete</button>
+        <button data-a="up" title="${t("group.up")}">↑</button>
+        <button data-a="down" title="${t("group.down")}">↓</button>
+        <button data-a="rename">${t("group.rename")}</button>
+        <button data-a="delete">${t("group.delete")}</button>
       </span>`;
     head.querySelector(".name").textContent = g.name;
     head.addEventListener("click", e => {
@@ -227,11 +228,11 @@ function render() {
       if (a === "up" && gi > 0) [state.groups[gi - 1], state.groups[gi]] = [state.groups[gi], state.groups[gi - 1]];
       if (a === "down" && gi < state.groups.length - 1) [state.groups[gi + 1], state.groups[gi]] = [state.groups[gi], state.groups[gi + 1]];
       if (a === "rename") {
-        const n = prompt("Rename group:", g.name);
+        const n = prompt(t("prompt.renameGroup"), g.name);
         if (n && n.trim()) g.name = n.trim();
       }
       if (a === "delete") {
-        if (!confirm(`Delete group "${g.name}" and its ${g.tags.length} tag(s)?`)) return;
+        if (!confirm(t("confirm.deleteGroup", { name: g.name, n: g.tags.length }))) return;
         state.groups.splice(gi, 1);
       }
       save(); render();
@@ -254,7 +255,7 @@ function render() {
           if (e.target === x) {
             g.tags = g.tags.filter(t => t !== tag);
           } else {
-            const n = prompt("Edit tag:", tag);
+            const n = prompt(t("prompt.editTag"), tag);
             if (n === null) return;
             const c = cleanTag(n);
             if (c && !g.tags.includes(c)) {
@@ -299,7 +300,7 @@ function render() {
   });
 
   if (!state.groups.length) {
-    $groups.insertAdjacentHTML("beforeend", `<p class="empty">No groups. Create one with "+ Group" above.</p>`);
+    $groups.insertAdjacentHTML("beforeend", `<p class="empty">${escapeAttr(t("noGroups"))}</p>`);
   }
   renderBar();
 }
@@ -325,17 +326,17 @@ function makeOp(it) {
   const o = document.createElement("span");
   o.className = "op " + it.op;
   o.textContent = it.op === "or" ? "OR" : "+";
-  o.title = "Click to switch between + (and) and OR";
+  o.title = t("bar.op.title");
   o.onclick = () => { it.op = it.op === "or" ? "and" : "or"; renderBar(); };
   return o;
 }
 
 function makeSelChip(it, i) {
   const c = document.createElement("span");
-  c.className = "chip"; c.draggable = true; c.title = "Drag to reorder";
+  c.className = "chip"; c.draggable = true; c.title = t("bar.chip.title");
   c.appendChild(document.createTextNode(it.tag));
   const x = document.createElement("span");
-  x.className = "cx"; x.textContent = "✕"; x.title = "Remove from selection";
+  x.className = "cx"; x.textContent = "✕"; x.title = t("bar.chip.remove");
   x.onclick = () => toggleSelect(it.tag);
   c.appendChild(x);
 
@@ -383,7 +384,7 @@ function renderBar() {
   const mode = modeOf(selected, state.prefs.mode);
   $selList.innerHTML = "";
   if (!selected.length) {
-    $selList.innerHTML = `<span class="empty">Click tags to select them…</span>`;
+    $selList.innerHTML = `<span class="empty">${t("bar.empty")}</span>`;
   }
   const segs = segments(selected, groupBy);
   const boxed = segs.length > 1;
@@ -427,14 +428,14 @@ function moveTag(e, toGroup, toIndex) {
 let openAdd = null;   // id of the group whose add box is open
 function makeAddButton(g) {
   const b = document.createElement("button");
-  b.className = "addbtn"; b.textContent = "+"; b.title = "Add tag(s)";
+  b.className = "addbtn"; b.textContent = "+"; b.title = t("tag.add");
   b.onclick = () => { openAdd = g.id; render(); focusAdd(g.id); };
   return b;
 }
 function makeAddInput(g) {
   const inp = document.createElement("input");
   inp.type = "text"; inp.className = "addinline";
-  inp.placeholder = "Add tag(s), Enter to add";
+  inp.placeholder = t("tag.addPlaceholder");
   const close = () => { openAdd = null; render(); };
   inp.addEventListener("keydown", e => {
     if (e.key === "Escape") return close();
@@ -461,7 +462,7 @@ function escapeAttr(s) { return s.replace(/[&"<>]/g, c => ({ "&": "&amp;", '"': 
 
 // header controls
 function addGroup() {
-  const n = prompt("New group name:");
+  const n = prompt(t("prompt.newGroup"));
   if (!n || !n.trim()) return;
   const g = { id: uid(), name: n.trim(), collapsed: false, tags: [] };
   state.groups.push(g);
@@ -471,6 +472,13 @@ function addGroup() {
 document.getElementById("addGroupBtn").onclick = addGroup;
 
 document.getElementById("editBtn").onclick = () => { editing = !editing; render(); };
+// language
+function setLang(lang) {
+  state.prefs.lang = lang;
+  save(); applyI18n(lang); render();
+}
+document.querySelectorAll("#langSeg button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
 document.querySelectorAll("#tabSeg button").forEach(b => b.onclick = () => {
   state.prefs.newTab = b.dataset.newtab === "1"; save(); render();
 });
@@ -512,7 +520,7 @@ document.getElementById("saveSearchBtn").onclick = () => {
   if (!selected.length) return;
   const group = state.prefs.group;
   const def = queryText(selected, group);
-  const name = prompt("Name this search:", def);
+  const name = prompt(t("prompt.nameSearch"), def);
   if (name === null) return;
   state.searches.push({ id: uid(), name: name.trim() || def, items: selected.map(s => ({ ...s })), group });
   state.prefs.savedCollapsed = false;
@@ -581,13 +589,14 @@ document.getElementById("importFile").onchange = async e => {
   if (!f) return;
   try {
     const data = JSON.parse(await f.text());
-    if (!Array.isArray(data.groups)) throw new Error("Not a pixiv tags backup");
-    if (!confirm("Replace your current tags with this backup?")) return;
+    if (!Array.isArray(data.groups)) throw new Error(t("error.notBackup"));
+    if (!confirm(t("confirm.import"))) return;
     state = normalize(data); selected = []; save(); render();
-  } catch (err) { alert("Import failed: " + err.message); }
+  } catch (err) { alert(t("error.import", { msg: err.message })); }
 };
 
 // keep multiple open tabs in sync
-window.addEventListener("storage", e => { if (e.key === KEY) { state = load(); render(); } });
+window.addEventListener("storage", e => { if (e.key === KEY) { state = load(); applyI18n(state.prefs.lang); render(); } });
 
+applyI18n(state.prefs.lang);
 render();
