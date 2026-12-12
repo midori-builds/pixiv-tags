@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixiv Tags</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbars">
+<header>
+  <h1><span>pixiv</span> tags</h1>
+  <input type="text" id="filter" placeholder="Filter tags">
+  <button id="multiBtn" aria-pressed="false" title="Multi-select (M): click tags to select them, then search them together">Multi-select</button>
+  <div class="spacer"></div>
+  <button class="primary" id="addGroupBtn" title="New group (G)">+ Group</button>
+  <button id="editBtn" title="Edit (E): rename, delete, reorder">Edit</button>
+  <button id="settingsBtn" class="iconbtn" title="Settings (S)">⚙</button>
+</header>
+<div id="subbar">
+  <label title="Type (T)">Type
+    <select id="optType">
+      <option value="all">All Types</option>
+      <option value="illust_anim">Illustration + Animation</option>
+      <option value="illust">Illustration</option>
+      <option value="anim">Animation</option>
+      <option value="comic">Comic</option>
+      <option value="novels">Novels</option>
+      <option value="collection">Collection</option>
+    </select>
+  </label>
+  <label title="Rating (R)">Rating
+    <select id="optRating">
+      <option value="all">Everything</option>
+      <option value="safe">All Ages</option>
+      <option value="r18">R-18</option>
+    </select>
+  </label>
+  <span id="urlPreview" title="Example of the URL these settings produce"></span>
+  <span class="foldbtns">
+    <button id="collapseAllBtn" title="Collapse all groups (C)">Collapse all</button>
+    <button id="expandAllBtn" title="Expand all groups (X)">Expand all</button>
+  </span>
+</div>
+</div>
+
+<main>
+  <div id="groups"></div>
+  <div class="hint">Tip: click + in a group to add tags. You can add several at once separated by commas, or paste a full pixiv tag URL.</div>
+</main>
+
+<div id="bar">
+  <div id="selList"></div>
+  <div id="barCtl">
+    <div class="seg" id="modeSeg" title="Set every operator at once: include all (+) or include any (OR)">
+      <button data-mode="all">All</button>
+      <button data-mode="any">Any</button>
+    </div>
+    <span id="groupWrap" title="When you mix + and OR: which one gets put in brackets">
+      <span class="lbl">Group</span>
+      <div class="seg" id="groupSeg">
+        <button data-group="or">OR</button>
+        <button data-group="and">AND</button>
+      </div>
+    </span>
+    <div id="queryPreview"></div>
+    <button class="quiet" id="clearBtn">Clear</button>
+    <button class="quiet" id="saveSearchBtn">Save</button>
+    <button class="primary" id="searchBtn">Search</button>
+  </div>
+</div>
+
+<div id="settingsBackdrop"></div>
+<aside id="settings" aria-hidden="true">
+  <div class="shead">
+    <h2>Settings</h2>
+    <button class="iconbtn" id="settingsClose" title="Close (Esc)">✕</button>
+  </div>
+  <section>
+    <h3>Open pixiv links in</h3>
+    <div class="seg" id="tabSeg">
+      <button data-newtab="0">Same tab</button>
+      <button data-newtab="1">New tab</button>
+    </div>
+  </section>
+  <section>
+    <h3>Keyboard shortcuts</h3>
+    <dl class="keys">
+      <dt>M</dt><dd>Multi-select on / off</dd>
+      <dt>G</dt><dd>New group</dd>
+      <dt>E</dt><dd>Edit mode on / off</dd>
+      <dt>S</dt><dd>Settings</dd>
+      <dt>T</dt><dd>Type menu (arrows + Enter)</dd>
+      <dt>R</dt><dd>Rating menu (arrows + Enter)</dd>
+      <dt>C</dt><dd>Collapse all groups</dd>
+      <dt>X</dt><dd>Expand all groups</dd>
+      <dt>/</dt><dd>Filter tags</dd>
+      <dt>Enter</dt><dd>Search selected tags</dd>
+      <dt>Esc</dt><dd>Close / cancel</dd>
+    </dl>
+  </section>
+  <section>
+    <h3>Backup</h3>
+    <p class="note">Your tags are saved in this browser only. Export a backup now and then, or to move them to another browser.</p>
+    <div class="row">
+      <button id="exportBtn" title="Download a backup">Export</button>
+      <button id="importBtn" title="Restore from a backup">Import</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+  </section>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
